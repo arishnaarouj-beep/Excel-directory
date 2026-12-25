@@ -1,0 +1,146 @@
+HTML (index.html)
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>گروپ 01 ڈائرکٹری</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>گروپ 01 ڈائرکٹری</h1>
+        <div class="search-filter-box">
+            <input type="text" id="searchInput" placeholder="نام یا رول نمبر سے تلاش کریں..." onkeyup="filterData()">
+            <select id="filterSelect" onchange="filterData()">
+                <option value="">تمام ڈیپارٹمنٹس</option>
+                <option value="کمپیوٹر سائنس">کمپیوٹر سائنس</option>
+                <option value="آئی ٹی">آئی ٹی</option>
+                <option value="سافٹ ویئر انجینئرنگ">سافٹ ویئر انجینئرنگ</option>
+            </select>
+        </div>
+        <div class="table-responsive">
+            <table id="directoryTable">
+                <thead>
+                    <tr>
+                        <th>رول نمبر</th>
+                        <th>نام</th>
+                        <th>شعبہ / ڈیپارٹمنت</th>
+                        <th>رابطہ نمبر</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+CSS (style.css)
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f6;
+    margin: 0;
+    padding: 20px;
+    direction: rtl;
+    text-align: right;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+h1 {
+    color: #2c3e50;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.search-filter-box {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+#searchInput, #filterSelect {
+    flex: 1;
+    padding: 10px 15px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th, td {
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    text-align: right;
+}
+
+th {
+    background-color: #3498db;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+tr:hover {
+    background-color: #f1f1f1;
+}
+JavaScript (script.js)
+const directoryData = [
+    { roll: "01", name: "احمد علی", dept: "کمپیوٹر سائنس", phone: "0300-1234567" },
+    { roll: "02", name: "فاطمہ بی بی", dept: "آئی ٹی", phone: "0301-2345678" },
+    { roll: "03", name: "محمد عثمان", dept: "سافٹ ویئر انجینئرنگ", phone: "0302-3456789" },
+    { roll: "04", name: "عائشہ خان", dept: "کمپیوٹر سائنس", phone: "0303-4567890" }
+];
+
+function loadTable(data) {
+    const tbody = document.getElementById("tableBody");
+    tbody.innerHTML = "";
+    
+    if (data.length === 0) {
+        tbody.innerHTML = "<tr><td colspan='4' style='text-align: center;'>کوئی نتیجہ نہیں ملا</td></tr>";
+        return;
+    }
+
+    data.forEach(item => {
+        const row = document.createElement("tr");
+        row.innerHTML = '<td>' + item.roll + '</td><td>' + item.name + '</td><td>' + item.dept + '</td><td>' + item.phone + '</td>';
+        tbody.appendChild(row);
+    });
+}
+
+function filterData() {
+    const searchVal = document.getElementById("searchInput").value.toLowerCase();
+    const filterVal = document.getElementById("filterSelect").value;
+
+    const filtered = directoryData.filter(item => {
+        const matchesSearch = item.name.toLowerCase().includes(searchVal) || item.roll.includes(searchVal);
+        const matchesFilter = filterVal === "" || item.dept === filterVal;
+        return matchesSearch && matchesFilter;
+    });
+
+    loadTable(filtered);
+}
+
+window.onload = function() {
+    loadTable(directoryData);
+};
